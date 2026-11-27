@@ -24,6 +24,9 @@
 
 * { box-sizing: border-box; }
 
+/* Author display rules must not resurrect elements the hidden attribute removes. */
+[hidden] { display: none !important; }
+
 html { scroll-behavior: smooth; scroll-padding-top: 84px; }
 
 body {
