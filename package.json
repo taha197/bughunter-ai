@@ -9,12 +9,26 @@
   },
   "scripts": {
     "test": "node test/analyzer.test.mjs",
-    "analyze": "node src/cli.mjs"
+    "analyze": "node src/cli.mjs",
+    "report": "node test/report.mjs",
+    "verify": "node test/analyzer.test.mjs && node test/report.mjs"
   },
-  "keywords": ["static-analysis", "code-quality", "verification", "validation", "lint", "bug-detection"],
+  "keywords": [
+    "static-analysis",
+    "code-quality",
+    "verification",
+    "validation",
+    "lint",
+    "bug-detection"
+  ],
   "license": "MIT",
   "engines": {
     "node": ">=18"
   },
-  "files": ["src", "functions", "docs", "README.md"]
+  "files": [
+    "src",
+    "functions",
+    "docs",
+    "README.md"
+  ]
 }
