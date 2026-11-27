@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BugHunter AI — static analysis for verification and validation</title>
+<meta name="description" content="Rule-based static analysis for Python, JavaScript, Java and C++. Runs entirely in your browser, with a live requirement traceability matrix built from a real test run.">
+<link rel="stylesheet" href="./app/styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230E1428'/><path d='M16 7l7 4v6c0 4.4-3 7.7-7 9-4-1.3-7-4.6-7-9v-6l7-4z' fill='none' stroke='%233B82F6' stroke-width='2'/><circle cx='16' cy='15' r='2.2' fill='%238B5CF6'/></svg>">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#top">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l9 5v8c0 5.6-3.8 9.8-9 11-5.2-1.2-9-5.4-9-11V9l9-5z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="15" r="2.6" fill="currentColor"/></svg>
+    <span>BugHunter <em>AI</em></span>
+  </a>
+  <nav class="topnav">
+    <a href="#analyzer">Analyzer</a>
+    <a href="#vnv">Verification &amp; Validation</a>
+    <a href="#limits">Limitations</a>
+    <a class="gh" href="https://github.com/taha197/bughunter-ai" target="_blank" rel="noopener">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+      Source
+    </a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Software verification and validation</p>
+      <h1>Find the defects a compiler won't tell you about.</h1>
+      <p class="lede">
+        Rule-based static analysis for Python, JavaScript, Java and C++. It reads the source,
+        reports what it can prove from the text, and attaches a severity, a category and an
+        honest confidence value to every finding.
+      </p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#analyzer">Analyze some code</a>
+        <a class="btn ghost" href="https://github.com/taha197/bughunter-ai" target="_blank" rel="noopener">View on GitHub</a>
+      </div>
+      <ul class="hero-facts">
+        <li><strong>39</strong><span>rules across 4 languages</span></li>
+        <li><strong>32</strong><span>assertions in the suite</span></li>
+        <li><strong>0</strong><span>code sent to a server</span></li>
+      </ul>
+    </div>
+    <div class="hero-panel" aria-hidden="true">
+      <div class="panel-head">
+        <span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span>
+        <span class="panel-title">examples/bad.js</span>
+      </div>
+      <pre class="panel-code"><span class="ln">6</span>total = items.length <span class="hl">/ 0</span>;
+<span class="ln">7</span>if (total <span class="hl">==</span> 0) {
+<span class="ln">11</span>  <span class="hl">risky</span>(items);
+<span class="ln">12</span>} <span class="hl">catch (e) {}</span>
+<span class="ln">14</span>return total;
+<span class="ln">15</span>total = total + 1;</pre>
+      <div class="panel-out">
+        <span class="chip high">High · line 6</span>
+        <span class="chip low">Low · line 7</span>
+        <span class="chip medium">Medium · line 12</span>
+        <span class="chip medium">Medium · line 15</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="analyzer" class="section">
+    <div class="section-head">
+      <h2>Analyzer</h2>
+      <p>Pick a language, load a sample with known defects or paste your own code. Everything runs locally in this tab.</p>
+    </div>
+
+    <div class="workbench">
+      <div class="editor-card">
+        <div class="editor-bar">
+          <div class="field">
+            <label for="language">Language</label>
+            <select id="language">
+              <option value="javascript">JavaScript</option>
+              <option value="python">Python</option>
+              <option value="java">Java</option>
+              <option value="cpp">C++</option>
+            </select>
+          </div>
+          <div class="samples" role="group" aria-label="Load a sample">
+            <button class="chip-btn" data-sample="defective">Load defective sample</button>
+            <button class="chip-btn" data-sample="clean">Load clean sample</button>
+            <button class="chip-btn" data-sample="empty">Clear</button>
+          </div>
+        </div>
+        <div class="editor">
+          <div class="gutter" id="gutter" aria-hidden="true">1</div>
+          <textarea id="code" spellcheck="false" autocomplete="off" autocapitalize="off"
+            aria-label="Source code" placeholder="Paste source code here…"></textarea>
+        </div>
+        <div class="editor-foot">
+          <span id="fileLabel" class="file-label">sample.js</span>
+          <span class="foot-spacer"></span>
+          <span id="charCount" class="muted-small">0 chars</span>
+          <button id="analyzeBtn" class="btn primary">Analyze code</button>
+        </div>
+        <p id="editorError" class="inline-error" hidden></p>
+      </div>
+
+      <aside class="results-card" id="results" aria-live="polite">
+        <div class="empty" id="resultsEmpty">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+          <h3>No analysis yet</h3>
+          <p>Load a sample and press Analyze to see findings, metrics and a quality score.</p>
+        </div>
+
+        <div id="resultsBody" hidden>
+          <div class="score-row">
+            <div class="score">
+              <span id="scoreValue">—</span>
+              <small>quality score</small>
+            </div>
+            <div class="score-meta">
+              <p id="summaryLine" class="summary-line"></p>
+              <p class="muted-small">Heuristic ranking aid, not a measure of correctness.</p>
+            </div>
+          </div>
+
+          <div class="sev-filters" id="sevFilters" role="group" aria-label="Filter by severity"></div>
+
+          <div id="issueList" class="issue-list"></div>
+
+          <div class="metrics">
+            <h4>Measured metrics</h4>
+            <dl id="metricGrid" class="metric-grid"></dl>
+          </div>
+
+          <p class="disclaimer" id="disclaimer"></p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="vnv" class="section">
+    <div class="section-head">
+      <h2>Verification &amp; Validation</h2>
+      <p>Which activities this engine actually performs, which it cannot, and the traceability evidence behind both claims.</p>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <h3 class="card-title">Verification <span class="tag ok">supported</span></h3>
+        <p class="card-sub">Are we building the thing right?</p>
+        <ul class="activity-list">
+          <li><span>Code inspection</span><em>Automated, line by line</em></li>
+          <li><span>Static analysis</span><em>39 rules, 4 languages</em></li>
+          <li><span>Unit testing of the engine</span><em id="vnvUnit">32 assertions</em></li>
+          <li><span>Regression safety</span><em>Every rule has a fixture</em></li>
+          <li><span>Requirements review</span><em>12 requirements, each mapped</em></li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 class="card-title">Validation <span class="tag warn">partially supported</span></h3>
+        <p class="card-sub">Are we building the right thing?</p>
+        <ul class="activity-list">
+          <li><span>Requirement validation</span><em>Against the engine's own requirements</em></li>
+          <li><span>Functional testing</span><em>Rule behaviour on seeded defects</em></li>
+          <li><span>System testing</span><em class="no">Needs a running target program</em></li>
+          <li><span>Acceptance testing</span><em class="no">Needs a user and a live system</em></li>
+          <li><span>Usability testing</span><em class="no">Out of scope for this engine</em></li>
+        </ul>
+        <p class="card-note">
+          Validation of a real program requires executing it against its requirements. This engine
+          never executes code, so it cannot perform system or acceptance testing. What it validates
+          here is its own specification.
+        </p>
+      </div>
+    </div>
+
+    <div class="card rtm-card">
+      <div class="rtm-head">
+        <div>
+          <h3 class="card-title">Requirement Traceability Matrix</h3>
+          <p class="card-sub" id="rtmMeta">Loading the latest test run…</p>
+        </div>
+        <button id="downloadBtn" class="btn ghost small" disabled>Download results.json</button>
+      </div>
+      <div id="rtmSummary" class="rtm-summary"></div>
+      <div id="rtmError" class="inline-error" hidden></div>
+      <div class="table-wrap">
+        <table id="rtmTable" hidden>
+          <thead>
+            <tr><th>Requirement</th><th>Criterion</th><th>Test cases</th><th>Result</th><th>Defect</th></tr>
+          </thead>
+          <tbody id="rtmBody"></tbody>
+        </table>
+      </div>
+      <details class="case-details">
+        <summary>Show all <span id="caseCount">0</span> test cases</summary>
+        <div class="table-wrap">
+          <table id="caseTable">
+            <thead>
+              <tr><th>Case</th><th>Req</th><th>Rule</th><th>Fixture</th><th>Expected</th><th>Actual</th><th>Result</th></tr>
+            </thead>
+            <tbody id="caseBody"></tbody>
+          </table>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section id="limits" class="section">
+    <div class="section-head">
+      <h2>What this does not do</h2>
+      <p>Stated up front, because a verification tool that oversells itself is worse than no tool.</p>
+    </div>
+    <div class="limit-grid">
+      <div class="card limit">
+        <h4>It never executes your code</h4>
+        <p>Every finding comes from the source text. A clean result means no rule matched, not that the program is correct.</p>
+      </div>
+      <div class="card limit">
+        <h4>It is not a compiler</h4>
+        <p>The syntax checks catch structural problems. They are not a grammar, so invalid code can still slip through.</p>
+      </div>
+      <div class="card limit">
+        <h4>Confidence is a heuristic</h4>
+        <p>A 95% finding comes from a rule that is almost never wrong. A 50% finding is a guess about intent and needs a human.</p>
+      </div>
+      <div class="card limit">
+        <h4>No AI model is involved</h4>
+        <p>This build is pure rule-based analysis. Nothing here is generated by a language model, and nothing claims to be.</p>
+      </div>
+      <div class="card limit">
+        <h4>Finite rule coverage</h4>
+        <p>It finds the patterns in <a href="https://github.com/taha197/bughunter-ai/blob/main/docs/RULES.md" target="_blank" rel="noopener">docs/RULES.md</a> and nothing else. Absence of a finding is not absence of a bug.</p>
+      </div>
+      <div class="card limit">
+        <h4>No cross-file analysis</h4>
+        <p>Flow-sensitive analysis, type inference and symbol resolution across files are out of scope. Each would need a real parser.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <p>
+    BugHunter AI · analysis engine v1.0.0 ·
+    <a href="https://github.com/taha197/bughunter-ai" target="_blank" rel="noopener">github.com/taha197/bughunter-ai</a>
+  </p>
+  <p class="muted-small">Built for software verification and validation coursework. No code leaves your browser.</p>
+</footer>
+
+<script type="module" src="./app/main.js"></script>
+</body>
+</html>
