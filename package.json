@@ -1,0 +1,20 @@
+{
+  "name": "bughunter-ai",
+  "version": "1.0.0",
+  "description": "Rule-based static analysis engine for Python, JavaScript, Java and C++. Detects real code issues with severity, category, confidence and a suggested correction.",
+  "type": "module",
+  "main": "src/analyzer.mjs",
+  "bin": {
+    "bughunter": "./src/cli.mjs"
+  },
+  "scripts": {
+    "test": "node test/analyzer.test.mjs",
+    "analyze": "node src/cli.mjs"
+  },
+  "keywords": ["static-analysis", "code-quality", "verification", "validation", "lint", "bug-detection"],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "files": ["src", "functions", "docs", "README.md"]
+}
