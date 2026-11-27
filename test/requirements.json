@@ -1,0 +1,78 @@
+{
+  "version": "1.0.0",
+  "note": "Requirements for the BugHunter AI analysis engine, each mapped to the rules that satisfy it. The report generator turns every seeded-defect assertion into a test case linked to one of these requirements.",
+  "requirements": [
+    {
+      "id": "R-01",
+      "title": "Syntax and structural integrity",
+      "criterion": "Structurally invalid source is reported as Critical with the real line number.",
+      "rules": ["Unbalanced brackets", "Unterminated string literal", "Missing colon after block statement", "Method 'name' has no return statement", "Method 'compute' has no return statement"]
+    },
+    {
+      "id": "R-02",
+      "title": "Security defect detection",
+      "criterion": "Hardcoded credentials and unsafe C string functions are reported as High severity.",
+      "rules": ["Hardcoded credential", "Unsafe C string function"]
+    },
+    {
+      "id": "R-03",
+      "title": "Runtime and logic defect detection",
+      "criterion": "Division by zero, mutable default arguments and implicit globals are reported as High severity.",
+      "rules": ["Division by literal zero", "Mutable default argument", "Assignment to undeclared variable 'undeclared'"]
+    },
+    {
+      "id": "R-04",
+      "title": "Control flow integrity",
+      "criterion": "Statements that cannot execute are reported as Medium severity.",
+      "rules": ["Unreachable code"]
+    },
+    {
+      "id": "R-05",
+      "title": "Error handling defects",
+      "criterion": "Silently swallowed exceptions are reported as Medium severity.",
+      "rules": ["Empty catch block", "Bare except clause"]
+    },
+    {
+      "id": "R-06",
+      "title": "Dead code and resource waste",
+      "criterion": "Unused declarations and unmatched allocations are reported at Low severity.",
+      "rules": ["Unused variable 'discount'", "Unused import 'List'", "Unused import 'HashMap'", "Possibly leaked allocation"]
+    },
+    {
+      "id": "R-07",
+      "title": "Code hygiene",
+      "criterion": "Debug leftovers and namespace pollution are reported at Informational severity.",
+      "rules": ["Debug statement left in code", "Print statement left in code", "System.out.println left in code", "using namespace std in a header-visible scope"]
+    },
+    {
+      "id": "R-08",
+      "title": "Correctness and style guidance",
+      "criterion": "Coercion-prone equality and wildcard imports are reported at Low severity.",
+      "rules": ["Loose equality comparison", "Wildcard import"]
+    },
+    {
+      "id": "R-09",
+      "title": "Undefined reference detection",
+      "criterion": "A call to a name that is defined nowhere in the file is reported with confidence at or below 60 percent.",
+      "rules": ["Call to undefined function 'risky'"]
+    },
+    {
+      "id": "R-10",
+      "title": "Low false-positive rate on clean code",
+      "criterion": "A correctly written file produces zero findings.",
+      "rules": ["__clean__"]
+    },
+    {
+      "id": "R-11",
+      "title": "Line-number accuracy",
+      "criterion": "Every asserted finding reports the exact source line the defect sits on.",
+      "rules": ["__lines__"]
+    },
+    {
+      "id": "R-12",
+      "title": "Multi-language coverage",
+      "criterion": "All four supported languages produce at least one finding on a defective fixture.",
+      "rules": ["__languages__"]
+    }
+  ]
+}
